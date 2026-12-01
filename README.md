@@ -7,10 +7,10 @@ A library to work with [Google Firebase](https://firebase.google.com) tokens. Yo
 Achieve more with the [Firebase Admin SDK](https://packagist.org/packages/kreait/firebase-php) for PHP (which uses this library).
 
 [![Current version](https://img.shields.io/packagist/v/kreait/firebase-tokens.svg?logo=composer)](https://packagist.org/packages/kreait/firebase-tokens)
-[![Supported PHP version](https://img.shields.io/packagist/php-v/kreait/firebase-tokens.svg)]()
+[![Supported PHP version](https://img.shields.io/packagist/php-v/kreait/firebase-tokens.svg)](https://packagist.org/packages/kreait/firebase-tokens)
 [![Monthly Downloads](https://img.shields.io/packagist/dm/kreait/firebase-tokens.svg)](https://packagist.org/packages/kreait/firebase-tokens/stats)
 [![Total Downloads](https://img.shields.io/packagist/dt/kreait/firebase-tokens.svg)](https://packagist.org/packages/kreait/firebase-tokens/stats)
-[![Tests](https://github.com/beste/firebase-tokens-php/workflows/Tests/badge.svg)](https://github.com/beste/firebase-tokens-php/actions)
+[![Tests](https://github.com/beste/firebase-tokens-php/actions/workflows/tests.yml/badge.svg)](https://github.com/beste/firebase-tokens-php/actions/workflows/tests.yml)
 [![Sponsor](https://img.shields.io/static/v1?logo=GitHub&label=Sponsor&message=%E2%9D%A4&color=ff69b4)](https://github.com/sponsors/jeromegamez)
 
 
@@ -35,6 +35,8 @@ Achieve more with the [Firebase Admin SDK](https://packagist.org/packages/kreait
   - [Tenant Awareness](#tenant-awareness) 
 - [Advanced Usage](#advanced-usage)
   - [Cache results from the Google Secure Token Store](#cache-results-from-the-google-secure-token-store)
+- [Development](#development)
+- [License](#license)
 
 ## Installation
 
@@ -121,7 +123,7 @@ try {
 } catch (SessionCookieVerificationFailed $e) {
     echo $e->getMessage();
     // Example Output:
-    // The value 'eyJhb...' is not a verified ID token:
+    // The value 'eyJhb...' is not a verified session cookie:
     // - The token is expired.
     exit;
 }
@@ -250,11 +252,9 @@ composer test
 composer lint
 ```
 
-PHIVE manages signed PHPUnit and PHP-CS-Fixer PHAR installations and updates via
-`.phive/phars.xml`, and PHPStan and Rector have separate Composer projects and lockfiles in
-`tools/`. `composer setup` installs the recorded versions and creates local symlinks in
-`tools/` without updating them. Existing commands such as `composer cs`,
-`composer rector-fix`, `composer test-units`, and `composer test-emulator` remain available.
+`composer setup` installs the recorded tool versions from `.phive/phars.xml` and `tools/`
+without updating them. Additional scripts include `composer cs`, `composer rector-fix`,
+`composer test-units`, and `composer test-emulator`.
 
 Update the tools explicitly with `composer tools:update`. Commit `tools/phive`, the PHIVE
 manifest, and the PHPStan and Rector lockfiles.
