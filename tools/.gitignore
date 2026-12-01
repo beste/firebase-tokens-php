@@ -1,1 +1,6 @@
 /.phpunit.result.cache
+/php-cs-fixer
+/phpstan
+/phpunit
+/phpunit.phar
+/rector

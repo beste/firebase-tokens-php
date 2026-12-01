@@ -13,5 +13,3 @@
 /tests export-ignore
 /tools export-ignore
 /tools/phive binary
-/tools/php-cs-fixer binary
-/tools/phpunit binary
