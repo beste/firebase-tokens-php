@@ -250,14 +250,14 @@ composer test
 composer lint
 ```
 
-The PHPUnit and PHP-CS-Fixer PHARs and tool symlinks are committed. PHIVE manages
-signed PHAR installations and updates. PHPStan and Rector have separate Composer projects
-and lockfiles in `tools/`, which CI installs. Setup installs the recorded versions without
-updating them. Existing commands such as `composer cs`,
+PHIVE manages signed PHPUnit and PHP-CS-Fixer PHAR installations and updates via
+`.phive/phars.xml`, and PHPStan and Rector have separate Composer projects and lockfiles in
+`tools/`. `composer setup` installs the recorded versions and creates local symlinks in
+`tools/` without updating them. Existing commands such as `composer cs`,
 `composer rector-fix`, `composer test-units`, and `composer test-emulator` remain available.
 
-Update the tools explicitly with `composer tools:update`. Commit the updated PHARs,
-`tools/phive`, the PHIVE manifest, and the PHPStan and Rector lockfiles.
+Update the tools explicitly with `composer tools:update`. Commit `tools/phive`, the PHIVE
+manifest, and the PHPStan and Rector lockfiles.
 
 Install and run backward compatibility checks with PHP 8.5:
 
