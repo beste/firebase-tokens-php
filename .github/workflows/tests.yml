@@ -104,6 +104,8 @@ jobs:
 
       - name: Install Phive tools
         if: steps.phive-cache.outputs.cache-hit != 'true'
+        env:
+          GITHUB_AUTH_TOKEN: ${{ github.token }}
         run: composer tools:phars:install
 
       - name: Setup Problem Matchers
@@ -170,6 +172,8 @@ jobs:
 
       - name: Install Phive tools
         if: steps.phive-cache.outputs.cache-hit != 'true'
+        env:
+          GITHUB_AUTH_TOKEN: ${{ github.token }}
         run: composer tools:phars:install
 
       - name: Run Rector
