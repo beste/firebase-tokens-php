@@ -15,7 +15,7 @@ Achieve more with the [Firebase Admin SDK](https://packagist.org/packages/kreait
 
 
 > [!IMPORTANT]
-> **Support the project:** This library is downloaded 1M+ times monthly and powers thousands of applications.
+> **Support the project:** This library is downloaded 3M+ times monthly and powers thousands of applications.
 > If it saves you or your team time, please consider
 > [sponsoring its development](https://github.com/sponsors/jeromegamez).
 
