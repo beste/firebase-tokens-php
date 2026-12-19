@@ -85,7 +85,7 @@ final readonly class WithLcobucciJWT implements Handler
             new PermittedFor($this->projectId),
         ];
 
-        if ($key !== '' && Util::authEmulatorHost() === '') {
+        if ($key !== '' && !$this->isRunOnEmulator) {
             $constraints[] = new SignedWith($this->signer, InMemory::plainText($key));
         }
 
@@ -126,7 +126,7 @@ final readonly class WithLcobucciJWT implements Handler
         }
         unset($header);
 
-        if (Util::authEmulatorHost() !== '') {
+        if ($this->isRunOnEmulator) {
             return InsecureToken::withValues($cookieString, $headers, $claims);
         }
 

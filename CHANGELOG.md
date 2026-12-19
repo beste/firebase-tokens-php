@@ -2,6 +2,9 @@
 
 ## [Unreleased]
 
+* Hardened `FIREBASE_AUTH_EMULATOR_HOST` validation so disabled sentinel values (such as `0`, `false`, `off`) and
+  malformed hosts do not enable emulator mode or skip signature verification for ID tokens and session cookies
+
 ## 5.6.2 - 2026-10-10
 
 * Fixed whitespace-only `FIREBASE_AUTH_EMULATOR_HOST` values incorrectly enabling emulator mode and skipping signature
