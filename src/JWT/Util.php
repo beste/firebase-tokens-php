@@ -19,9 +19,6 @@ use function strtolower;
 use function substr;
 use function trim;
 
-/**
- * @internal
- */
 final class Util
 {
     private const array DISABLED_EMULATOR_HOSTS = [
@@ -35,6 +32,8 @@ final class Util
     ];
 
     /**
+     * @internal
+     *
      * @param non-empty-string $name
      */
     public static function getenv(string $name): ?string

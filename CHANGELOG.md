@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+* Exposed `Kreait\Firebase\JWT\Util::authEmulatorHost()` as public API (moved `@internal` from the class to `Util::getenv()`)
+
 ## 5.6.3 - 2026-12-20
 
 * Hardened `FIREBASE_AUTH_EMULATOR_HOST` validation so disabled sentinel values (such as `0`, `false`, `off`) and
