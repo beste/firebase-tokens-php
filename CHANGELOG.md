@@ -2,6 +2,8 @@
 
 ## [Unreleased]
 
+## 5.7.0 - 2026-12-20
+
 * Exposed `Kreait\Firebase\JWT\Util::authEmulatorHost()` as public API (moved `@internal` from the class to `Util::getenv()`)
 
 ## 5.6.3 - 2026-12-20
