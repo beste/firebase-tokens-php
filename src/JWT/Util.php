@@ -6,18 +6,21 @@ namespace Kreait\Firebase\JWT;
 
 use function count;
 use function explode;
+use function filter_var;
 use function getenv;
 use function in_array;
-use function inet_pton;
 use function is_string;
 use function preg_match;
-use function str_contains;
 use function str_ends_with;
 use function str_starts_with;
 use function strlen;
 use function strtolower;
 use function substr;
 use function trim;
+
+use const FILTER_FLAG_IPV4;
+use const FILTER_FLAG_IPV6;
+use const FILTER_VALIDATE_IP;
 
 final class Util
 {
@@ -71,7 +74,7 @@ final class Util
                 return false;
             }
 
-            if (!self::isValidIpv6($matches['host'])) {
+            if (filter_var($matches['host'], FILTER_VALIDATE_IP, FILTER_FLAG_IPV6) === false) {
                 return false;
             }
 
@@ -95,7 +98,7 @@ final class Util
             return false;
         }
 
-        if (self::isValidIpv4($host)) {
+        if (filter_var($host, FILTER_VALIDATE_IP, FILTER_FLAG_IPV4) !== false) {
             return true;
         }
 
@@ -111,51 +114,6 @@ final class Util
         $portNumber = (int) $port;
 
         return $portNumber >= 1 && $portNumber <= 65535;
-    }
-
-    private static function isValidIpv4(string $host): bool
-    {
-        $octets = explode('.', $host);
-
-        if (count($octets) !== 4) {
-            return false;
-        }
-
-        foreach ($octets as $octet) {
-            if (preg_match('/^(?:0|[1-9][0-9]{0,2})$/D', $octet) !== 1 || (int) $octet > 255) {
-                return false;
-            }
-        }
-
-        return true;
-    }
-
-    private static function isValidIpv6(string $host): bool
-    {
-        $groups = explode(':', $host);
-        $lastIndex = count($groups) - 1;
-
-        foreach ($groups as $index => $group) {
-            if ($group === '') {
-                continue;
-            }
-
-            if ($index === $lastIndex && str_contains($group, '.')) {
-                if (!self::isValidIpv4($group)) {
-                    return false;
-                }
-
-                continue;
-            }
-
-            if (preg_match('/^[0-9a-fA-F]{1,4}$/D', $group) !== 1) {
-                return false;
-            }
-        }
-
-        $packed = inet_pton($host);
-
-        return $packed !== false && strlen($packed) === 16;
     }
 
     private static function isValidHostname(string $host): bool

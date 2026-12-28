@@ -146,6 +146,7 @@ final class UtilTest extends TestCase
         yield 'invalid bracketed ipv6' => ['[invalid]:9099', ''];
         yield 'bracketed ipv4' => ['[127.0.0.1]:9099', ''];
         yield 'bracketed ipv6 with zone id' => ['[::1%25eth0]:9099', ''];
+        yield 'bracketed ipv6 with raw zone id' => ['[fe80::1%eth0]:9099', ''];
         yield 'bracketed ipv6 with null byte' => ["[::1\0]:9099", ''];
         yield 'bracketed ipv6 with overlong group' => ['[::00001]:9099', ''];
         yield 'bracketed ipv4-mapped ipv6 with leading zero octet' => ['[::ffff:0177.0.0.1]:9099', ''];
