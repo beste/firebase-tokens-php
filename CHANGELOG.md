@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+## 5.8.0 - 2026-12-29
+
+* Added `ext-filter` as a required PHP extension for Auth emulator host validation ([#91](https://github.com/beste/firebase-tokens-php/pull/91))
+
 ## 5.7.0 - 2026-12-20
 
 * Exposed `Kreait\Firebase\JWT\Util::authEmulatorHost()` as public API (moved `@internal` from the class to `Util::getenv()`)
